@@ -1,0 +1,264 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#555"/>
+    </marker>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-orange" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#ea580c"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="2" dy="3" stdDeviation="3" flood-opacity="0.15"/>
+    </filter>
+    <linearGradient id="headerClient" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+    <linearGradient id="headerServer" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#16a34a"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="headerLLM" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ea580c"/>
+      <stop offset="100%" stop-color="#dc2626"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="900" fill="#f8fafc" rx="12"/>
+
+  <!-- Title -->
+  <text x="600" y="40" text-anchor="middle" font-size="24" font-weight="bold" fill="#1e293b">Campus MCP Assignment — System Architecture</text>
+  <text x="600" y="62" text-anchor="middle" font-size="13" fill="#64748b">JavaFX Client + MCP Server (HTTP/SSE) + LLM Provider (RAG)</text>
+
+  <!-- =========== CLIENT MODULE (Left) =========== -->
+  <rect x="30" y="85" width="460" height="760" rx="14" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="30" y="85" width="460" height="38" rx="14" fill="url(#headerClient)"/>
+  <rect x="30" y="109" width="460" height="14" fill="url(#headerClient)"/>
+  <text x="260" y="110" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">reference-javafx-client</text>
+
+  <!-- App.java -->
+  <rect x="60" y="140" width="400" height="54" rx="8" fill="#fff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="260" y="163" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e40af">App.java</text>
+  <text x="260" y="181" text-anchor="middle" font-size="11" fill="#64748b">Entry point · Bootstrap · LLM provider selection</text>
+
+  <!-- MainView (UI) -->
+  <rect x="60" y="210" width="400" height="120" rx="8" fill="#fff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="260" y="233" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e40af">MainView.java — JavaFX UI</text>
+  <!-- Tabs -->
+  <rect x="80" y="245" width="115" height="36" rx="6" fill="#dbeafe" stroke="#93c5fd" stroke-width="0.8"/>
+  <text x="137" y="260" text-anchor="middle" font-size="10" font-weight="600" fill="#1e40af">Discovery</text>
+  <text x="137" y="274" text-anchor="middle" font-size="9" fill="#64748b">List Tools/Res/Prompts</text>
+
+  <rect x="202" y="245" width="115" height="36" rx="6" fill="#dbeafe" stroke="#93c5fd" stroke-width="0.8"/>
+  <text x="260" y="260" text-anchor="middle" font-size="10" font-weight="600" fill="#1e40af">Ask (RAG)</text>
+  <text x="260" y="274" text-anchor="middle" font-size="9" fill="#64748b">Retrieve + Generate</text>
+
+  <rect x="325" y="245" width="115" height="36" rx="6" fill="#dbeafe" stroke="#93c5fd" stroke-width="0.8"/>
+  <text x="383" y="260" text-anchor="middle" font-size="10" font-weight="600" fill="#1e40af">Book a Room</text>
+  <text x="383" y="274" text-anchor="middle" font-size="9" fill="#64748b">Direct tool call</text>
+
+  <text x="260" y="316" text-anchor="middle" font-size="10" fill="#64748b">Background worker thread for async MCP/LLM calls</text>
+
+  <!-- RagService -->
+  <rect x="60" y="348" width="400" height="100" rx="8" fill="#fff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="260" y="371" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e40af">RagService.java</text>
+  <text x="260" y="389" text-anchor="middle" font-size="11" fill="#475569">Retrieval-Augmented Generation Pipeline</text>
+  <!-- RAG Steps -->
+  <rect x="80" y="400" width="105" height="30" rx="5" fill="#bfdbfe" stroke="#60a5fa" stroke-width="0.8"/>
+  <text x="132" y="419" text-anchor="middle" font-size="10" font-weight="600" fill="#1e3a8a">1. Retrieve</text>
+
+  <text x="198" y="419" text-anchor="middle" font-size="14" fill="#94a3b8">→</text>
+
+  <rect x="210" y="400" width="105" height="30" rx="5" fill="#bfdbfe" stroke="#60a5fa" stroke-width="0.8"/>
+  <text x="262" y="419" text-anchor="middle" font-size="10" font-weight="600" fill="#1e3a8a">2. Augment</text>
+
+  <text x="328" y="419" text-anchor="middle" font-size="14" fill="#94a3b8">→</text>
+
+  <rect x="340" y="400" width="105" height="30" rx="5" fill="#bfdbfe" stroke="#60a5fa" stroke-width="0.8"/>
+  <text x="392" y="419" text-anchor="middle" font-size="10" font-weight="600" fill="#1e3a8a">3. Generate</text>
+
+  <!-- CampusMcpClient -->
+  <rect x="60" y="468" width="400" height="80" rx="8" fill="#fff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="260" y="491" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e40af">CampusMcpClient.java</text>
+  <text x="260" y="509" text-anchor="middle" font-size="11" fill="#475569">MCP SDK Sync Client Wrapper</text>
+  <text x="260" y="527" text-anchor="middle" font-size="10" fill="#64748b">connect() · listTools() · callTool() · readResource() · getPrompt()</text>
+  <text x="260" y="541" text-anchor="middle" font-size="10" fill="#64748b">Transport: HttpClientSseClientTransport</text>
+
+  <!-- LLM Clients -->
+  <rect x="60" y="568" width="400" height="100" rx="8" fill="#fff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="260" y="591" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e40af">LlmClient Interface</text>
+  <text x="260" y="607" text-anchor="middle" font-size="10" fill="#64748b">complete(systemPrompt, userPrompt) · model()</text>
+
+  <rect x="80" y="618" width="110" height="36" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="0.8"/>
+  <text x="135" y="633" text-anchor="middle" font-size="9" font-weight="600" fill="#92400e">AnthropicClient</text>
+  <text x="135" y="647" text-anchor="middle" font-size="8" fill="#78350f">Claude Sonnet 4.6</text>
+
+  <rect x="200" y="618" width="110" height="36" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="0.8"/>
+  <text x="255" y="633" text-anchor="middle" font-size="9" font-weight="600" fill="#92400e">OpenAiClient</text>
+  <text x="255" y="647" text-anchor="middle" font-size="8" fill="#78350f">GPT-4o-mini</text>
+
+  <rect x="320" y="618" width="110" height="36" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="0.8"/>
+  <text x="375" y="633" text-anchor="middle" font-size="9" font-weight="600" fill="#92400e">GeminiClient</text>
+  <text x="375" y="647" text-anchor="middle" font-size="8" fill="#78350f">Gemini 2.5 Flash</text>
+
+  <!-- Launcher -->
+  <rect x="60" y="686" width="400" height="40" rx="8" fill="#fff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="260" y="711" text-anchor="middle" font-size="12" fill="#64748b">Launcher.java — JavaFX module-path bootstrap</text>
+
+  <!-- Client port label -->
+  <rect x="150" y="745" width="220" height="28" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1"/>
+  <text x="260" y="764" text-anchor="middle" font-size="11" font-weight="600" fill="#1e40af">Connects to localhost:8080</text>
+
+  <!-- =========== SERVER MODULE (Right) =========== -->
+  <rect x="570" y="85" width="600" height="560" rx="14" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="570" y="85" width="600" height="38" rx="14" fill="url(#headerServer)"/>
+  <rect x="570" y="109" width="600" height="14" fill="url(#headerServer)"/>
+  <text x="870" y="110" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">campus-info-mcp-server (DO NOT MODIFY)</text>
+
+  <!-- CampusMcpServer -->
+  <rect x="600" y="140" width="540" height="60" rx="8" fill="#fff" stroke="#86efac" stroke-width="1"/>
+  <text x="870" y="163" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">CampusMcpServer.java</text>
+  <text x="870" y="181" text-anchor="middle" font-size="11" fill="#475569">Embedded Jetty · HttpServletSseServerTransport · JSON-RPC 2.0</text>
+
+  <!-- Transport endpoints -->
+  <rect x="620" y="210" width="240" height="32" rx="6" fill="#dcfce7" stroke="#4ade80" stroke-width="0.8"/>
+  <text x="740" y="231" text-anchor="middle" font-size="10" font-weight="600" fill="#166534">GET /sse — SSE event stream</text>
+  <rect x="880" y="210" width="240" height="32" rx="6" fill="#dcfce7" stroke="#4ade80" stroke-width="0.8"/>
+  <text x="1000" y="231" text-anchor="middle" font-size="10" font-weight="600" fill="#166534">POST /mcp/message — JSON-RPC</text>
+
+  <!-- Tools -->
+  <rect x="600" y="260" width="250" height="170" rx="8" fill="#fff" stroke="#86efac" stroke-width="1"/>
+  <rect x="600" y="260" width="250" height="26" rx="8" fill="#bbf7d0"/>
+  <rect x="600" y="274" width="250" height="12" fill="#bbf7d0"/>
+  <text x="725" y="280" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">CampusTools (5)</text>
+
+  <text x="620" y="305" font-size="10" fill="#374151">▸ search_campus_info</text>
+  <text x="780" y="305" font-size="9" fill="#6b7280">(RAG retrieval)</text>
+  <text x="620" y="322" font-size="10" fill="#374151">▸ check_room_availability</text>
+  <text x="620" y="339" font-size="10" fill="#374151">▸ book_resource</text>
+  <text x="620" y="356" font-size="10" fill="#374151">▸ list_lecturer_slots</text>
+  <text x="620" y="373" font-size="10" fill="#374151">▸ submit_leave_application</text>
+
+  <text x="725" y="420" text-anchor="middle" font-size="9" fill="#6b7280">Actions the LLM can invoke</text>
+
+  <!-- Resources -->
+  <rect x="870" y="260" width="280" height="110" rx="8" fill="#fff" stroke="#86efac" stroke-width="1"/>
+  <rect x="870" y="260" width="280" height="26" rx="8" fill="#bbf7d0"/>
+  <rect x="870" y="274" width="280" height="12" fill="#bbf7d0"/>
+  <text x="1010" y="280" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">CampusResources (3)</text>
+
+  <text x="890" y="305" font-size="10" fill="#374151">▸ campus://handbook</text>
+  <text x="890" y="322" font-size="10" fill="#374151">▸ campus://facilities</text>
+  <text x="890" y="339" font-size="10" fill="#374151">▸ campus://faq</text>
+  <text x="1010" y="362" text-anchor="middle" font-size="9" fill="#6b7280">Read-only context (full documents)</text>
+
+  <!-- Prompts -->
+  <rect x="870" y="385" width="280" height="80" rx="8" fill="#fff" stroke="#86efac" stroke-width="1"/>
+  <rect x="870" y="385" width="280" height="26" rx="8" fill="#bbf7d0"/>
+  <rect x="870" y="399" width="280" height="12" fill="#bbf7d0"/>
+  <text x="1010" y="405" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">CampusPrompts (2)</text>
+
+  <text x="890" y="430" font-size="10" fill="#374151">▸ campus_assistant</text>
+  <text x="1060" y="430" font-size="9" fill="#6b7280">(system framing)</text>
+  <text x="890" y="447" font-size="10" fill="#374151">▸ draft_leave_request</text>
+  <text x="1060" y="447" font-size="9" fill="#6b7280">(template)</text>
+
+  <!-- KnowledgeBase -->
+  <rect x="600" y="480" width="250" height="90" rx="8" fill="#fff" stroke="#86efac" stroke-width="1"/>
+  <text x="725" y="503" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">KnowledgeBase.java</text>
+  <text x="725" y="521" text-anchor="middle" font-size="10" fill="#475569">Keyword-overlap retrieval</text>
+  <text x="725" y="537" text-anchor="middle" font-size="10" fill="#475569">(no embeddings / no vector DB)</text>
+  <text x="725" y="555" text-anchor="middle" font-size="9" fill="#6b7280">Loads: handbook, facilities, faq, lecturers</text>
+
+  <!-- DataStore -->
+  <rect x="870" y="480" width="280" height="90" rx="8" fill="#fff" stroke="#86efac" stroke-width="1"/>
+  <text x="1010" y="503" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">DataStore.java</text>
+  <text x="1010" y="521" text-anchor="middle" font-size="10" fill="#475569">File-based persistence (no DB)</text>
+  <text x="1010" y="537" text-anchor="middle" font-size="10" fill="#475569">Synchronized append writes</text>
+  <text x="1010" y="555" text-anchor="middle" font-size="9" fill="#6b7280">bookings.txt · leave_applications.txt</text>
+
+  <!-- =========== Data Files =========== -->
+  <rect x="570" y="660" width="600" height="100" rx="14" fill="#fefce8" stroke="#fde047" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="870" y="688" text-anchor="middle" font-size="14" font-weight="bold" fill="#854d0e">Plain Text Files (No Database)</text>
+
+  <!-- KB files -->
+  <rect x="595" y="700" width="85" height="42" rx="5" fill="#fff" stroke="#facc15" stroke-width="0.8"/>
+  <text x="637" y="717" text-anchor="middle" font-size="9" font-weight="600" fill="#854d0e">handbook</text>
+  <text x="637" y="733" text-anchor="middle" font-size="8" fill="#a16207">.txt</text>
+
+  <rect x="690" y="700" width="85" height="42" rx="5" fill="#fff" stroke="#facc15" stroke-width="0.8"/>
+  <text x="732" y="717" text-anchor="middle" font-size="9" font-weight="600" fill="#854d0e">facilities</text>
+  <text x="732" y="733" text-anchor="middle" font-size="8" fill="#a16207">.txt</text>
+
+  <rect x="785" y="700" width="65" height="42" rx="5" fill="#fff" stroke="#facc15" stroke-width="0.8"/>
+  <text x="817" y="717" text-anchor="middle" font-size="9" font-weight="600" fill="#854d0e">faq</text>
+  <text x="817" y="733" text-anchor="middle" font-size="8" fill="#a16207">.txt</text>
+
+  <rect x="860" y="700" width="85" height="42" rx="5" fill="#fff" stroke="#facc15" stroke-width="0.8"/>
+  <text x="902" y="717" text-anchor="middle" font-size="9" font-weight="600" fill="#854d0e">lecturers</text>
+  <text x="902" y="733" text-anchor="middle" font-size="8" fill="#a16207">.txt</text>
+
+  <rect x="960" y="700" width="85" height="42" rx="5" fill="#fff" stroke="#facc15" stroke-width="0.8"/>
+  <text x="1002" y="717" text-anchor="middle" font-size="9" font-weight="600" fill="#854d0e">bookings</text>
+  <text x="1002" y="733" text-anchor="middle" font-size="8" fill="#a16207">.txt</text>
+
+  <rect x="1055" y="700" width="100" height="42" rx="5" fill="#fff" stroke="#facc15" stroke-width="0.8"/>
+  <text x="1105" y="717" text-anchor="middle" font-size="9" font-weight="600" fill="#854d0e">leave_apps</text>
+  <text x="1105" y="733" text-anchor="middle" font-size="8" fill="#a16207">.txt</text>
+
+  <!-- =========== LLM Provider (Top Right) =========== -->
+  <rect x="570" y="780" width="600" height="80" rx="14" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="570" y="780" width="600" height="34" rx="14" fill="url(#headerLLM)"/>
+  <rect x="570" y="800" width="600" height="14" fill="url(#headerLLM)"/>
+  <text x="870" y="803" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">External LLM Provider (Generation)</text>
+
+  <rect x="610" y="825" width="160" height="24" rx="5" fill="#fed7aa" stroke="#fb923c" stroke-width="0.8"/>
+  <text x="690" y="841" text-anchor="middle" font-size="10" font-weight="600" fill="#9a3412">Anthropic Messages API</text>
+
+  <rect x="790" y="825" width="160" height="24" rx="5" fill="#fed7aa" stroke="#fb923c" stroke-width="0.8"/>
+  <text x="870" y="841" text-anchor="middle" font-size="10" font-weight="600" fill="#9a3412">OpenAI Chat API</text>
+
+  <rect x="970" y="825" width="160" height="24" rx="5" fill="#fed7aa" stroke="#fb923c" stroke-width="0.8"/>
+  <text x="1050" y="841" text-anchor="middle" font-size="10" font-weight="600" fill="#9a3412">Gemini GenAI API</text>
+
+  <!-- =========== CONNECTION ARROWS =========== -->
+
+  <!-- Client MCP → Server (HTTP/SSE) -->
+  <line x1="460" y1="508" x2="595" y2="226" stroke="#16a34a" stroke-width="2.5" marker-end="url(#arrow-green)" stroke-dasharray="8,4"/>
+  <rect x="475" y="340" width="115" height="40" rx="6" fill="#fff" stroke="#16a34a" stroke-width="1"/>
+  <text x="532" y="356" text-anchor="middle" font-size="10" font-weight="bold" fill="#16a34a">HTTP / SSE</text>
+  <text x="532" y="370" text-anchor="middle" font-size="9" fill="#16a34a">JSON-RPC 2.0</text>
+
+  <!-- RAG Step 1: Retrieve → MCP callTool -->
+  <path d="M 132 430 L 132 468" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-blue)" fill="none"/>
+
+  <!-- RAG Step 2: Augment → MCP getPrompt -->
+  <path d="M 262 430 L 262 468" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-blue)" fill="none"/>
+
+  <!-- RAG Step 3: Generate → LLM -->
+  <path d="M 392 430 L 392 568" stroke="#ea580c" stroke-width="1.5" marker-end="url(#arrow-orange)" fill="none"/>
+
+  <!-- LLM Clients → External APIs -->
+  <path d="M 260 668 L 260 775 Q 260 790 280 800 L 600 835" stroke="#ea580c" stroke-width="2" marker-end="url(#arrow-orange)" stroke-dasharray="6,3" fill="none"/>
+
+  <!-- KnowledgeBase → Files -->
+  <path d="M 725 570 L 725 660" stroke="#854d0e" stroke-width="1.5" marker-end="url(#arrow)" fill="none"/>
+
+  <!-- DataStore → Files -->
+  <path d="M 1010 570 L 1010 660" stroke="#854d0e" stroke-width="1.5" marker-end="url(#arrow)" fill="none"/>
+
+  <!-- Legend -->
+  <rect x="30" y="855" width="460" height="35" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.8"/>
+  <line x1="50" y1="875" x2="90" y2="875" stroke="#16a34a" stroke-width="2" stroke-dasharray="6,3"/>
+  <text x="95" y="879" font-size="10" fill="#475569">MCP (HTTP/SSE)</text>
+  <line x1="190" y1="875" x2="230" y2="875" stroke="#2563eb" stroke-width="2"/>
+  <text x="235" y="879" font-size="10" fill="#475569">Internal call</text>
+  <line x1="310" y1="875" x2="350" y2="875" stroke="#ea580c" stroke-width="2" stroke-dasharray="6,3"/>
+  <text x="355" y="879" font-size="10" fill="#475569">LLM API (HTTPS)</text>
+</svg>
